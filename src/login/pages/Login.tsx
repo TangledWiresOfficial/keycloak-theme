@@ -2,11 +2,9 @@
  * Combined Username + Password login page (login.ftl) with optional WebAuthn passkey support.
  * Renders standard login form plus conditional passkey authenticator section.
  */
-import type { JSX } from "keycloakify/tools/JSX";
 import { useState } from "react";
-import { useIsPasswordRevealed } from "keycloakify/tools/useIsPasswordRevealed";
 import type { PageProps } from "keycloakify/login/pages/PageProps";
-import { getKcClsx, type KcClsx } from "keycloakify/login/lib/kcClsx";
+import { getKcClsx } from "keycloakify/login/lib/kcClsx";
 import type { KcContext } from "../KcContext";
 import type { I18n } from "../i18n";
 import { useScript } from "keycloakify/login/pages/Login.useScript";
@@ -18,14 +16,11 @@ import {
     FormHelperText,
     HelperText,
     HelperTextItem,
-    InputGroup,
-    InputGroupItem,
     TextInput
 } from "@patternfly/react-core";
 import RhUiErrorFillIcon from "@patternfly/react-icons/dist/esm/icons/rh-ui-error-fill-icon";
-import RhUiViewFillIcon from "@patternfly/react-icons/dist/esm/icons/rh-ui-view-fill-icon";
-import RhUiViewOffFillIcon from "@patternfly/react-icons/dist/esm/icons/rh-ui-view-off-fill-icon";
 import SocialProvidersNode from "../components/SocialProvidersNode.tsx";
+import PasswordWrapper from "../components/PasswordWrapper.tsx";
 
 export default function Login(props: PageProps<Extract<KcContext, { pageId: "login.ftl" }>, I18n>) {
     const { kcContext, i18n, doUseDefaultCss, Template, classes } = props;
@@ -210,29 +205,5 @@ export default function Login(props: PageProps<Extract<KcContext, { pageId: "log
                 </>
             )}
         </Template>
-    );
-}
-
-function PasswordWrapper(props: { kcClsx: KcClsx; i18n: I18n; passwordInputId: string; children: JSX.Element }) {
-    const { i18n, passwordInputId, children } = props;
-
-    const { msgStr } = i18n;
-
-    const { isPasswordRevealed, toggleIsPasswordRevealed } = useIsPasswordRevealed({ passwordInputId });
-
-    return (
-        <InputGroup>
-            <InputGroupItem>{children}</InputGroupItem>
-            <InputGroupItem>
-                <Button
-                    variant="control"
-                    aria-label={msgStr(isPasswordRevealed ? "hidePassword" : "showPassword")}
-                    aria-controls={passwordInputId}
-                    icon={isPasswordRevealed ? <RhUiViewOffFillIcon /> : <RhUiViewFillIcon />}
-                    onClick={toggleIsPasswordRevealed}
-                    tabIndex={4}
-                />
-            </InputGroupItem>
-        </InputGroup>
     );
 }
